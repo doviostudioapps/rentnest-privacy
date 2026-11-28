@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — RentNest</title>
+  <style>
+    :root {
+      --brand: #0F5C5C;
+      --accent: #10B981;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B1215;
+        --surface: #131E22;
+        --text: #F1F5F9;
+        --muted: #94A3B8;
+        --border: #22343A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0F5C5C 0%, #0A3F3F 100%);
+      color: #FFFFFF;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 820px;
+      margin: -24px auto 48px;
+      padding: 0 16px;
+    }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    h2 {
+      color: var(--brand);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    @media (prefers-color-scheme: dark) {
+      h2 { color: #34D399; }
+    }
+    h2:first-child { margin-top: 0; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      background: rgba(15, 92, 92, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+      padding: 14px 16px;
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0 16px 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RentNest Privacy Policy</h1>
+    <p>Offline-First Property &amp; Rental Management</p>
+  </header>
+  <main>
+    <article>
+      <div class="meta">
+        <span><strong>Effective Date:</strong> November 27, 2026</span>
+        <span><strong>Publisher:</strong> Dovio Studio</span>
+        <span><strong>App ID:</strong> <code>com.doviostudio.rentnest</code></span>
+      </div>
+
+      <h2>1. Offline-First Architecture (No Developer Data Collection)</h2>
+      <p>
+        RentNest is an <strong>offline-first</strong> property and rental management application.
+        All property, room/unit, tenant, lease, utility meter, invoice, payment, security deposit,
+        and expense records are stored <strong>exclusively on your device</strong> in a local SQLite
+        database (<code>rentnest.db</code>).
+      </p>
+      <p>
+        Dovio Studio does <strong>not</strong> operate cloud servers for RentNest v1.0 and does
+        <strong>not</strong> collect, transmit, sell, or share your rental business records or your
+        tenants' personal information. RentNest includes zero third-party analytics SDKs and zero
+        advertising SDKs.
+      </p>
+
+      <h2>2. Sensitive Personal Information &amp; On-Device Safeguards</h2>
+      <p>
+        As a landlord or property manager using RentNest, you act as the data controller for tenant
+        records entered on your device (such as names, phone numbers, email addresses, and optional
+        government ID or passport numbers). RentNest provides built-in technical safeguards:
+      </p>
+      <ul>
+        <li><strong>No ID photos in v1.0:</strong> RentNest intentionally does not store photographs of government IDs or passports.</li>
+        <li><strong>Field-level encryption:</strong> Optional tenant ID/passport numbers are encrypted on-device using <strong>AES-256-GCM</strong> with a secret key stored in platform secure storage (Android Keystore / iOS Keychain) and masked on screen (<code>••••1234</code>) by default.</li>
+        <li><strong>App Lock &amp; Screen Privacy:</strong> Optional PBKDF2-HMAC-SHA256 PIN lock with brute-force cooldown, OS biometric unlock, and Android <code>FLAG_SECURE</code> screen privacy.</li>
+        <li><strong>Encrypted Local Backups:</strong> Android Auto Backup is disabled (<code>allowBackup=false</code>). Manual backup files (<code>rentnest-backup</code> v1) support password encryption using <strong>PBKDF2-HMAC-SHA256 (210,000 iterations) + AES-256-GCM</strong>; encrypted <code>.rnbak</code> backups securely transfer encrypted tenant IDs across devices while unencrypted <code>.json</code> exports automatically strip ID ciphertexts.</li>
+      </ul>
+
+      <h2>3. Device Permissions Used</h2>
+      <ul>
+        <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>): Used solely to schedule and deliver local inexact reminders on your device for due/overdue invoices and lease expirations (including after device reboot). RentNest does not request <code>SCHEDULE_EXACT_ALARM</code>.</li>
+        <li><strong>Photos &amp; Files:</strong> Accessed only when you explicitly pick a property payment QR image (the only photo type used in v1.0), export PDF/PNG bills or CSV statements, or create/restore a manual backup file.</li>
+        <li><strong>Phone, SMS &amp; Email Apps:</strong> Tapping Call, SMS, or Email simply opens your device's built-in dialer, messaging, or mail app; RentNest never requests Contacts permission.</li>
+        <li><strong>Biometrics</strong> (<code>USE_BIOMETRIC</code>): Delegated to your operating system to unlock RentNest when enabled; RentNest never accesses raw biometric templates.</li>
+      </ul>
+
+      <h2>4. In-App Purchases &amp; Subscriptions</h2>
+      <p>
+        Optional RentNest Pro subscriptions and lifetime unlocks are processed solely through
+        Google Play Billing (Android) or Apple StoreKit (iOS). Payment card details are never seen,
+        handled, or stored by RentNest.
+      </p>
+
+      <h2>5. Regulatory Alignment &amp; Full Data Deletion</h2>
+      <p>
+        RentNest's local-only architecture supports compliance with global data protection
+        regulations including <strong>GDPR (EU/UK)</strong>, <strong>CCPA/CPRA (California)</strong>,
+        <strong>PDPA (Southeast Asia)</strong>, and <strong>Vietnam's Law on Personal Data
+        Protection</strong>. You retain complete control to modify, export, or permanently delete
+        all records at any time by clearing app storage or uninstalling RentNest.
+      </p>
+
+      <h2>6. Billing Statement Disclaimer</h2>
+      <p>
+        PDF invoices and period reports generated by RentNest are internal rental management
+        statements and do not constitute official government-issued electronic tax invoices.
+      </p>
+
+      <h2>7. Contact</h2>
+      <p>
+        For privacy questions or support requests, please contact <strong>Dovio Studio</strong> via
+        the developer support email listed on the RentNest Google Play Store listing.
+      </p>
+    </article>
+  </main>
+  <footer>
+    &copy; 2026 Dovio Studio. All rights reserved.
+  </footer>
+</body>
+</html>
